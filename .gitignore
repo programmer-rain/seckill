@@ -1,0 +1,12 @@
+# Java / Maven
+backend/target/
+
+# Node / 前端
+frontend/node_modules/
+frontend/dist/
+
+# IDE / 系统
+.idea/
+.vscode/
+*.iml
+.DS_Store

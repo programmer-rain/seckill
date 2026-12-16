@@ -1,0 +1,39 @@
+# Copyright (c) 2026 Rain的Java大神之路
+# 更多项目，请关注公众号：Rain的Java大神之路
+#
+# 教学演示用基础设施：MySQL 8 + Redis 7.2
+# 开源协议说明：
+#   - mysql:8.0        GPL-2.0（开源）
+#   - redis:7.2        BSD-3-Clause（Redis 最后一个 BSD 协议版本，7.4 起改为 RSALv2/SSPL 双协议，故特意锁定 7.2）
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: seckill-demo-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "123456"
+      MYSQL_DATABASE: seckill_demo
+      TZ: Asia/Shanghai
+    ports:
+      - "3306:3306"
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - seckill-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p123456"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: seckill-demo-redis
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  seckill-mysql-data:

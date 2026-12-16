@@ -1,0 +1,30 @@
+# Copyright (c) 2026 Rain的Java大神之路
+# 更多项目，请关注公众号：Rain的Java大神之路
+server:
+  port: 8080
+
+spring:
+  application:
+    name: seckill-demo-backend
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/seckill_demo?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: "123456"
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+  # 每次启动自动建表 + 初始化数据（脚本均为幂等写法，重启不会覆盖已扣减的库存）
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+logging:
+  level:
+    com.rain.seckill: INFO
